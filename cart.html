@@ -3,60 +3,225 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Учебная корзина магазина. Проверьте выбранный чай и перейдите к заявке.">
-  <title>Корзина — ЧАЙНЫЙ КОД</title>
+  <meta name="description" content="Выбранные товары, количество, цены и переход к заявке.">
+  <title>Корзина — ЧАЙНАЯ ЛАВКА</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">茶</span><span>ЧАЙНЫЙ КОД</span></a>
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">茶</span><span>ЧАЙНАЯ ЛАВКА</span></a>
       <nav class="site-nav" aria-label="Основное меню"><ul class="site-nav__list"><li><a class="site-nav__link" href="index.html">Главная</a></li><li><a class="site-nav__link" href="catalog.html">Каталог</a></li><li><a class="site-nav__link" href="faq.html">FAQ</a></li><li><a class="site-nav__link" href="contacts.html">Контакты</a></li><li><a class="site-nav__link" href="order.html">Заявка</a></li></ul></nav>
-      <a class="site-header__cart" href="cart.html" aria-current="page"><span class="bag" aria-hidden="true"></span> Корзина</a>
+      <a class="site-header__cart" href="cart.html" aria-current="page"><span class="bag" aria-hidden="true"></span> Корзина <span class="site-header__count" hidden></span></a>
     </div>
   </header>
   <main id="main">
 
-    <div class="container page"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Корзина</span></nav><header class="page-heading"><h1>Корзина</h1><p>Проверьте выбранный сорт перед оформлением заявки.</p></header>
-      <div class="cart">
-      <article class="cart-item" id="longjing">
+    <div class="container page"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Корзина</span></nav><header class="page-heading"><h1>Корзина</h1><p>Проверьте товары и количество перед оформлением заявки.</p></header>
+      <div class="cart" data-cart>
+        <p data-storage-notice role="status" hidden>Браузер ограничил хранение данных. Для сохранения корзины разрешите сайту хранить данные.</p>
+        <div class="cart__items">
+      <article class="cart-item" id="longjing" data-price="890" hidden>
         <img src="images/longjing.webp" width="512" height="512" alt="Чай Лунцзин">
-        <div class="cart-item__details"><p class="eyebrow">Зелёный · 50 г</p><h2><a href="product.html">Лунцзин</a></h2></div>
-        <strong>890 ₽</strong>
-        <div class="cart-item__actions"><a class="button" href="order.html#longjing">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+        <div class="cart-item__details"><p class="eyebrow">Зелёный · 50 г</p><h2><a href="product.html">Лунцзин</a></h2><small>890 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Лунцзин">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Лунцзин">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Лунцзин">+</button>
+        </div>
+        <strong class="cart-item__subtotal">890 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Лунцзин">Убрать</button>
       </article>
-      <article class="cart-item" id="dahongpao">
+      <article class="cart-item" id="dahongpao" data-price="1190" hidden>
         <img src="images/dahongpao.webp" width="512" height="512" alt="Чай Да Хун Пао">
-        <div class="cart-item__details"><p class="eyebrow">Улун · 50 г</p><h2><a href="dahongpao.html">Да Хун Пао</a></h2></div>
-        <strong>1 190 ₽</strong>
-        <div class="cart-item__actions"><a class="button" href="order.html#dahongpao">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+        <div class="cart-item__details"><p class="eyebrow">Улун · 50 г</p><h2><a href="dahongpao.html">Да Хун Пао</a></h2><small>1 190 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Да Хун Пао">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Да Хун Пао">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Да Хун Пао">+</button>
+        </div>
+        <strong class="cart-item__subtotal">1 190 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Да Хун Пао">Убрать</button>
       </article>
-      <article class="cart-item" id="puer">
+      <article class="cart-item" id="puer" data-price="990" hidden>
         <img src="images/puer.webp" width="512" height="512" alt="Чай Шу Пуэр">
-        <div class="cart-item__details"><p class="eyebrow">Пуэр · 50 г</p><h2><a href="puer.html">Шу Пуэр</a></h2></div>
-        <strong>990 ₽</strong>
-        <div class="cart-item__actions"><a class="button" href="order.html#puer">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+        <div class="cart-item__details"><p class="eyebrow">Пуэр · 50 г</p><h2><a href="puer.html">Шу Пуэр</a></h2><small>990 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Шу Пуэр">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Шу Пуэр">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Шу Пуэр">+</button>
+        </div>
+        <strong class="cart-item__subtotal">990 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Шу Пуэр">Убрать</button>
       </article>
-      <article class="cart-item" id="matcha">
+      <article class="cart-item" id="matcha" data-price="1490" hidden>
         <img src="images/matcha.webp" width="512" height="512" alt="Чай Матча">
-        <div class="cart-item__details"><p class="eyebrow">Зелёный · 50 г</p><h2><a href="matcha.html">Матча</a></h2></div>
-        <strong>1 490 ₽</strong>
-        <div class="cart-item__actions"><a class="button" href="order.html#matcha">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+        <div class="cart-item__details"><p class="eyebrow">Зелёный · 50 г</p><h2><a href="matcha.html">Матча</a></h2><small>1 490 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Матча">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Матча">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Матча">+</button>
+        </div>
+        <strong class="cart-item__subtotal">1 490 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Матча">Убрать</button>
       </article>
-      <article class="cart-item" id="darjeeling">
+      <article class="cart-item" id="darjeeling" data-price="790" hidden>
         <img src="images/darjeeling.webp" width="512" height="512" alt="Чай Дарджилинг">
-        <div class="cart-item__details"><p class="eyebrow">Чёрный · 50 г</p><h2><a href="darjeeling.html">Дарджилинг</a></h2></div>
-        <strong>790 ₽</strong>
-        <div class="cart-item__actions"><a class="button" href="order.html#darjeeling">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+        <div class="cart-item__details"><p class="eyebrow">Чёрный · 50 г</p><h2><a href="darjeeling.html">Дарджилинг</a></h2><small>790 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Дарджилинг">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Дарджилинг">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Дарджилинг">+</button>
+        </div>
+        <strong class="cart-item__subtotal">790 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Дарджилинг">Убрать</button>
       </article>
-        <section class="cart__empty"><h2>В корзине пока пусто</h2><p>Выберите сорт и нажмите «Добавить в корзину» на странице чая.</p><a class="button" href="catalog.html">Перейти в каталог</a></section>
+      <article class="cart-item" id="silver-needle" data-price="1390" hidden>
+        <img src="images/silver-needle.webp" width="512" height="512" alt="Чай Бай Хао Инь Чжэнь">
+        <div class="cart-item__details"><p class="eyebrow">Белый · 50 г</p><h2><a href="silver-needle.html">Бай Хао Инь Чжэнь</a></h2><small>1 390 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Бай Хао Инь Чжэнь">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Бай Хао Инь Чжэнь">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Бай Хао Инь Чжэнь">+</button>
+        </div>
+        <strong class="cart-item__subtotal">1 390 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Бай Хао Инь Чжэнь">Убрать</button>
+      </article>
+      <article class="cart-item" id="jasmine" data-price="850" hidden>
+        <img src="images/jasmine.webp" width="512" height="512" alt="Чай Моли Хуа Ча">
+        <div class="cart-item__details"><p class="eyebrow">Зелёный · 50 г</p><h2><a href="jasmine.html">Моли Хуа Ча</a></h2><small>850 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Моли Хуа Ча">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Моли Хуа Ча">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Моли Хуа Ча">+</button>
+        </div>
+        <strong class="cart-item__subtotal">850 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Моли Хуа Ча">Убрать</button>
+      </article>
+      <article class="cart-item" id="tieguanyin" data-price="1090" hidden>
+        <img src="images/tieguanyin.webp" width="512" height="512" alt="Чай Те Гуань Инь">
+        <div class="cart-item__details"><p class="eyebrow">Улун · 50 г</p><h2><a href="tieguanyin.html">Те Гуань Инь</a></h2><small>1 090 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Те Гуань Инь">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Те Гуань Инь">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Те Гуань Инь">+</button>
+        </div>
+        <strong class="cart-item__subtotal">1 090 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Те Гуань Инь">Убрать</button>
+      </article>
+      <article class="cart-item" id="dianhong" data-price="890" hidden>
+        <img src="images/dianhong.webp" width="512" height="512" alt="Чай Дянь Хун">
+        <div class="cart-item__details"><p class="eyebrow">Красный · 50 г</p><h2><a href="dianhong.html">Дянь Хун</a></h2><small>890 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Дянь Хун">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Дянь Хун">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Дянь Хун">+</button>
+        </div>
+        <strong class="cart-item__subtotal">890 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Дянь Хун">Убрать</button>
+      </article>
+      <article class="cart-item" id="rougui" data-price="1590" hidden>
+        <img src="images/rougui.webp" width="512" height="512" alt="Чай Жоу Гуй">
+        <div class="cart-item__details"><p class="eyebrow">Улун · 50 г</p><h2><a href="rougui.html">Жоу Гуй</a></h2><small>1 590 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Жоу Гуй">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Жоу Гуй">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Жоу Гуй">+</button>
+        </div>
+        <strong class="cart-item__subtotal">1 590 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Жоу Гуй">Убрать</button>
+      </article>
+      <article class="cart-item" id="sencha" data-price="990" hidden>
+        <img src="images/sencha.webp" width="512" height="512" alt="Чай Сэнтя">
+        <div class="cart-item__details"><p class="eyebrow">Зелёный · 50 г</p><h2><a href="sencha.html">Сэнтя</a></h2><small>990 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Сэнтя">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Сэнтя">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Сэнтя">+</button>
+        </div>
+        <strong class="cart-item__subtotal">990 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Сэнтя">Убрать</button>
+      </article>
+      <article class="cart-item" id="assam" data-price="750" hidden>
+        <img src="images/assam.webp" width="512" height="512" alt="Чай Ассам">
+        <div class="cart-item__details"><p class="eyebrow">Чёрный · 50 г</p><h2><a href="assam.html">Ассам</a></h2><small>750 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Ассам">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Ассам">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Ассам">+</button>
+        </div>
+        <strong class="cart-item__subtotal">750 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Ассам">Убрать</button>
+      </article>
+      <article class="cart-item" id="sheng" data-price="1290" hidden>
+        <img src="images/sheng.webp" width="512" height="512" alt="Чай Шэн Пуэр">
+        <div class="cart-item__details"><p class="eyebrow">Пуэр · 50 г</p><h2><a href="sheng.html">Шэн Пуэр</a></h2><small>1 290 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Шэн Пуэр">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Шэн Пуэр">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Шэн Пуэр">+</button>
+        </div>
+        <strong class="cart-item__subtotal">1 290 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Шэн Пуэр">Убрать</button>
+      </article>
+      <article class="cart-item" id="white-peony" data-price="990" hidden>
+        <img src="images/white-peony.webp" width="512" height="512" alt="Чай Бай Му Дань">
+        <div class="cart-item__details"><p class="eyebrow">Белый · 50 г</p><h2><a href="white-peony.html">Бай Му Дань</a></h2><small>990 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Бай Му Дань">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Бай Му Дань">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Бай Му Дань">+</button>
+        </div>
+        <strong class="cart-item__subtotal">990 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Бай Му Дань">Убрать</button>
+      </article>
+      <article class="cart-item" id="yixing" data-price="3490" hidden>
+        <img src="images/yixing.webp" width="512" height="512" alt="Исинский чайник">
+        <div class="cart-item__details"><p class="eyebrow">Посуда · 1 шт.</p><h2><a href="yixing.html">Исинский чайник</a></h2><small>3 490 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Исинский чайник">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Исинский чайник">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Исинский чайник">+</button>
+        </div>
+        <strong class="cart-item__subtotal">3 490 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Исинский чайник">Убрать</button>
+      </article>
+      <article class="cart-item" id="gaiwan" data-price="1490" hidden>
+        <img src="images/gaiwan.webp" width="512" height="512" alt="Фарфоровая гайвань">
+        <div class="cart-item__details"><p class="eyebrow">Посуда · 1 шт.</p><h2><a href="gaiwan.html">Фарфоровая гайвань</a></h2><small>1 490 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Фарфоровая гайвань">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Фарфоровая гайвань">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Фарфоровая гайвань">+</button>
+        </div>
+        <strong class="cart-item__subtotal">1 490 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Фарфоровая гайвань">Убрать</button>
+      </article>
+      <article class="cart-item" id="cups" data-price="1290" hidden>
+        <img src="images/cups.webp" width="512" height="512" alt="Пиалы из селадона">
+        <div class="cart-item__details"><p class="eyebrow">Посуда · 2 шт.</p><h2><a href="cups.html">Пиалы из селадона</a></h2><small>1 290 ₽ за упаковку</small></div>
+        <div class="cart-item__quantity" role="group" aria-label="Количество: Пиалы из селадона">
+          <button type="button" class="quantity-button" data-decrease aria-label="Уменьшить количество: Пиалы из селадона">−</button>
+          <output class="cart-item__count">1</output>
+          <button type="button" class="quantity-button" data-increase aria-label="Увеличить количество: Пиалы из селадона">+</button>
+        </div>
+        <strong class="cart-item__subtotal">1 290 ₽</strong>
+        <button type="button" class="button button--outline" data-remove aria-label="Убрать из корзины: Пиалы из селадона">Убрать</button>
+      </article></div>
+        <section class="cart__empty"><h2>В корзине пока пусто</h2><p>Выберите товар в каталоге и добавьте его в корзину.</p><a class="button" href="catalog.html">Перейти в каталог</a></section>
+        <section class="cart__summary" hidden>
+          <div><h2>Итого</h2><p class="cart__total" aria-live="polite"></p></div>
+          <div class="button-row"><a class="button button--outline" href="catalog.html">Продолжить покупки</a><a class="button" href="order.html#cart">Оформить заявку</a></div>
+        </section>
+        <noscript><p>Для сохранения корзины включите JavaScript. Форма заявки открывается из любой карточки товара.</p></noscript>
       </div>
     </div>
   </main>
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">茶</span> ЧАЙНЫЙ КОД</a>
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">茶</span> ЧАЙНАЯ ЛАВКА</a>
       <nav class="site-footer__links" aria-label="Разделы магазина">
         <a href="index.html#advantages">Преимущества</a><a href="index.html#popular">Популярное</a><a href="faq.html">FAQ</a><a href="contacts.html">Контакты</a>
       </nav>
