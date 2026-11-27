@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебная корзина магазина. Проверьте выбранный чай и перейдите к заявке.">
+  <title>Корзина — ЧАЙНЫЙ КОД</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">茶</span><span>ЧАЙНЫЙ КОД</span></a>
+      <nav class="site-nav" aria-label="Основное меню"><ul class="site-nav__list"><li><a class="site-nav__link" href="index.html">Главная</a></li><li><a class="site-nav__link" href="catalog.html">Каталог</a></li><li><a class="site-nav__link" href="faq.html">FAQ</a></li><li><a class="site-nav__link" href="contacts.html">Контакты</a></li><li><a class="site-nav__link" href="order.html">Заявка</a></li></ul></nav>
+      <a class="site-header__cart" href="cart.html" aria-current="page"><span class="bag" aria-hidden="true"></span> Корзина</a>
+    </div>
+  </header>
+  <main id="main">
+
+    <div class="container page"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Корзина</span></nav><header class="page-heading"><h1>Корзина</h1><p>Проверьте выбранный сорт перед оформлением заявки.</p></header>
+      <div class="cart">
+      <article class="cart-item" id="longjing">
+        <img src="images/longjing.webp" width="512" height="512" alt="Чай Лунцзин">
+        <div class="cart-item__details"><p class="eyebrow">Зелёный · 50 г</p><h2><a href="product.html">Лунцзин</a></h2></div>
+        <strong>890 ₽</strong>
+        <div class="cart-item__actions"><a class="button" href="order.html#longjing">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+      </article>
+      <article class="cart-item" id="dahongpao">
+        <img src="images/dahongpao.webp" width="512" height="512" alt="Чай Да Хун Пао">
+        <div class="cart-item__details"><p class="eyebrow">Улун · 50 г</p><h2><a href="dahongpao.html">Да Хун Пао</a></h2></div>
+        <strong>1 190 ₽</strong>
+        <div class="cart-item__actions"><a class="button" href="order.html#dahongpao">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+      </article>
+      <article class="cart-item" id="puer">
+        <img src="images/puer.webp" width="512" height="512" alt="Чай Шу Пуэр">
+        <div class="cart-item__details"><p class="eyebrow">Пуэр · 50 г</p><h2><a href="puer.html">Шу Пуэр</a></h2></div>
+        <strong>990 ₽</strong>
+        <div class="cart-item__actions"><a class="button" href="order.html#puer">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+      </article>
+      <article class="cart-item" id="matcha">
+        <img src="images/matcha.webp" width="512" height="512" alt="Чай Матча">
+        <div class="cart-item__details"><p class="eyebrow">Зелёный · 50 г</p><h2><a href="matcha.html">Матча</a></h2></div>
+        <strong>1 490 ₽</strong>
+        <div class="cart-item__actions"><a class="button" href="order.html#matcha">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+      </article>
+      <article class="cart-item" id="darjeeling">
+        <img src="images/darjeeling.webp" width="512" height="512" alt="Чай Дарджилинг">
+        <div class="cart-item__details"><p class="eyebrow">Чёрный · 50 г</p><h2><a href="darjeeling.html">Дарджилинг</a></h2></div>
+        <strong>790 ₽</strong>
+        <div class="cart-item__actions"><a class="button" href="order.html#darjeeling">К заявке</a><a class="button button--outline" href="cart.html">Убрать</a></div>
+      </article>
+        <section class="cart__empty"><h2>В корзине пока пусто</h2><p>Выберите сорт и нажмите «Добавить в корзину» на странице чая.</p><a class="button" href="catalog.html">Перейти в каталог</a></section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">茶</span> ЧАЙНЫЙ КОД</a>
+      <nav class="site-footer__links" aria-label="Разделы магазина">
+        <a href="index.html#advantages">Преимущества</a><a href="index.html#popular">Популярное</a><a href="faq.html">FAQ</a><a href="contacts.html">Контакты</a>
+      </nav>
+      <small>Учебный магазин чая</small>
+    </div>
+  </footer>
+  <a class="back-top" href="#top" aria-label="Наверх">↑</a>
+</body>
+</html>
