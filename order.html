@@ -5,21 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Демонстрационная форма заявки на выбранные товары.">
   <title>Заявка — ЧАЙНАЯ ЛАВКА</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script src="js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="js/main.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">茶</span><span>ЧАЙНАЯ ЛАВКА</span></a>
-      <nav class="site-nav" aria-label="Основное меню"><ul class="site-nav__list"><li><a class="site-nav__link" href="index.html">Главная</a></li><li><a class="site-nav__link" href="catalog.html">Каталог</a></li><li><a class="site-nav__link" href="faq.html">FAQ</a></li><li><a class="site-nav__link" href="contacts.html">Контакты</a></li><li><a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заявка</a></li></ul></nav>
-      <a class="site-header__cart" href="cart.html"><span class="bag" aria-hidden="true"></span> Корзина <span class="site-header__count" hidden></span></a>
+      <nav class="site-nav" aria-label="Основное меню">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="faq.html">FAQ</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li><a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заявка</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
   <main id="main">
 
-    <div class="container page"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Оформление заявки</span></nav><header class="page-heading"><h1>Оформление заявки</h1><p>Укажите демонстрационные контакты и выберите товар или корзину.</p></header>
+    <div class="container page"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Оформление заявки</span></nav><header class="page-heading"><h1>Оформление заявки</h1><p>Укажите демонстрационные контакты и выберите товар из списка.</p></header>
       <div class="order-layout">
         <form class="order-form" action="submitted.html" method="get" autocomplete="off">
           <div class="order-form__field"><label for="customer-name">Имя <span aria-hidden="true">*</span></label><input id="customer-name" name="customer-name" placeholder="Например, Анна" required></div>
@@ -27,8 +34,25 @@
             <div class="order-form__field"><label for="email">Электронная почта <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" placeholder="name@example.com" required></div>
             <div class="order-form__field"><label for="phone">Телефон <span aria-hidden="true">*</span></label><input id="phone" name="phone" type="tel" placeholder="+7 900 000-00-00" required></div>
           </div>
-          <div class="order-form__field" id="cart"><label for="tea">Товар <span aria-hidden="true">*</span></label><select id="tea" name="tea" required><option value="">Выберите товар</option><option value="cart" disabled>Все товары из корзины</option><option id="longjing" value="longjing">Лунцзин</option><option id="dahongpao" value="dahongpao">Да Хун Пао</option><option id="puer" value="puer">Шу Пуэр</option><option id="matcha" value="matcha">Матча</option><option id="darjeeling" value="darjeeling">Дарджилинг</option><option id="silver-needle" value="silver-needle">Бай Хао Инь Чжэнь</option><option id="jasmine" value="jasmine">Моли Хуа Ча</option><option id="tieguanyin" value="tieguanyin">Те Гуань Инь</option><option id="dianhong" value="dianhong">Дянь Хун</option><option id="rougui" value="rougui">Жоу Гуй</option><option id="sencha" value="sencha">Сэнтя</option><option id="assam" value="assam">Ассам</option><option id="sheng" value="sheng">Шэн Пуэр</option><option id="white-peony" value="white-peony">Бай Му Дань</option><option id="yixing" value="yixing">Исинский чайник</option><option id="gaiwan" value="gaiwan">Фарфоровая гайвань</option><option id="cups" value="cups">Пиалы из селадона</option></select></div>
-          <input type="hidden" name="cart-items" disabled>
+          <div class="order-form__field"><label for="tea">Товар <span aria-hidden="true">*</span></label><select id="tea" name="tea" required><option value="">Выберите товар</option>
+                <option value="longjing">Лунцзин</option>
+                <option value="dahongpao">Да Хун Пао</option>
+                <option value="puer">Шу Пуэр</option>
+                <option value="matcha">Матча</option>
+                <option value="darjeeling">Дарджилинг</option>
+                <option value="silver-needle">Бай Хао Инь Чжэнь</option>
+                <option value="jasmine">Моли Хуа Ча</option>
+                <option value="tieguanyin">Те Гуань Инь</option>
+                <option value="dianhong">Дянь Хун</option>
+                <option value="rougui">Жоу Гуй</option>
+                <option value="sencha">Сэнтя</option>
+                <option value="assam">Ассам</option>
+                <option value="sheng">Шэн Пуэр</option>
+                <option value="white-peony">Бай Му Дань</option>
+                <option value="yixing">Исинский чайник</option>
+                <option value="gaiwan">Фарфоровая гайвань</option>
+                <option value="cups">Пиалы из селадона</option>
+                </select></div>
           <div class="order-form__field"><label for="comment">Комментарий</label><textarea id="comment" name="comment" rows="4" placeholder="Уточнения к заявке"></textarea></div>
           <div class="order-form__consent"><input id="consent" name="consent" type="checkbox" required><label for="consent">Согласен на обработку данных в рамках учебной заявки</label></div>
           <p class="order-form__note">Для демонстрации используйте вымышленные контакты.</p>
@@ -49,7 +73,10 @@
     <div class="container site-footer__inner">
       <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">茶</span> ЧАЙНАЯ ЛАВКА</a>
       <nav class="site-footer__links" aria-label="Разделы магазина">
-        <a href="index.html#advantages">Преимущества</a><a href="index.html#popular">Популярное</a><a href="faq.html">FAQ</a><a href="contacts.html">Контакты</a>
+        <a href="index.html#advantages">Преимущества</a>
+        <a href="index.html#popular">Популярное</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contacts.html">Контакты</a>
       </nav>
       <small>Учебный магазин чая</small>
     </div>
